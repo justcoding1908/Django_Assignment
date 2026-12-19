@@ -12,7 +12,7 @@ A REST API for managing patients, doctors and patient-doctor assignments, built 
 
 ---
 
-## Quick start for evaluators: test the live API in 2 minutes
+## Quick start for users: test the live API in 2 minutes
 
 The easiest way is the Swagger UI in your browser. No installation is needed.
 
