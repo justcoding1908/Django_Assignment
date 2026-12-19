@@ -38,3 +38,16 @@ Change the `base_url` collection variable to test a deployed URL.
 Requests marked "(expect 400/401)" demonstrate validation and auth errors.
 
 Opening `http://127.0.0.1:8000/` itself shows a 404. That is expected: this is an API with no home page.
+
+## Live demo (Render)
+
+- Swagger UI: `https://<your-service>.onrender.com/api/docs/`
+- API base: `https://<your-service>.onrender.com/api/`
+
+The free tier sleeps when idle, so the first request after a pause can take 30-60 seconds.
+
+### Deploying to Render
+1. Push this repo to GitHub.
+2. Render dashboard -> **New** -> **Blueprint** -> pick the repo (it reads `render.yaml`).
+3. Fill in `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` (use the Supabase **Session pooler** values).
+4. Deploy. The build runs `pip install` and `migrate`; the service starts with `gunicorn config.wsgi`.

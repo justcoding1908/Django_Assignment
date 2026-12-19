@@ -1,0 +1,26 @@
+# Render "Blueprint": describes the web service so it can be created in one click.
+services:
+  - type: web
+    name: healthcare-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput
+    startCommand: gunicorn config.wsgi
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true      # Render creates a random secret
+      - key: DJANGO_DEBUG
+        value: "False"
+      # The values below are secrets: you type them in the Render dashboard.
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_SSLMODE
+        value: require
