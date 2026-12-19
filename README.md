@@ -41,8 +41,8 @@ Opening `http://127.0.0.1:8000/` itself shows a 404. That is expected: this is a
 
 ## Live demo (Render)
 
-- Swagger UI: `https://<your-service>.onrender.com/api/docs/`
-- API base: `https://<your-service>.onrender.com/api/`
+- Swagger UI: `https://healthcare-backend-e5ud.onrender.com/api/docs/`
+- API base: `https://healthcare-backend-e5ud.onrender.com/api/`
 
 The free tier sleeps when idle, so the first request after a pause can take 30-60 seconds.
 
