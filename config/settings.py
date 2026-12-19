@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Third-party
     "rest_framework",
+    "drf_spectacular",  # generates the OpenAPI schema + Swagger UI
     # Our apps
     "accounts",
     "patients",
@@ -160,6 +161,19 @@ REST_FRAMEWORK = {
     ),
     # Return JSON only (no browsable HTML page).
     "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+# Swagger / OpenAPI documentation
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Healthcare Backend API",
+    "DESCRIPTION": (
+        "Patients, doctors and patient-doctor mappings with JWT authentication.\n\n"
+        "1. Register, then log in to get an `access` token.\n"
+        "2. Click **Authorize** and paste the access token (no 'Bearer' prefix needed)."
+    ),
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
 }
 
 # JWT settings

@@ -25,3 +25,16 @@ Send `Authorization: Bearer <access token>` on everything except register/login.
 | POST/GET | /api/mappings/ | `{patient,doctor}` / list mappings |
 | GET | /api/mappings/<patient_id>/ | doctors of a patient |
 | DELETE | /api/mappings/<id>/ | remove a mapping |
+
+## Testing the API
+
+**Swagger UI (in the browser):** start the server, open `http://127.0.0.1:8000/api/docs/`.
+Call `POST /api/auth/login/`, click **Authorize**, paste the `access` token, then use **Try it out** on any endpoint.
+(The raw OpenAPI schema is at `/api/schema/`.)
+
+**Postman:** import `postman/Healthcare_Backend.postman_collection.json`.
+Run requests in order (or use the Collection Runner): Register -> Login (the token is saved automatically) -> Patients -> Doctors -> Mappings -> Cleanup.
+Change the `base_url` collection variable to test a deployed URL.
+Requests marked "(expect 400/401)" demonstrate validation and auth errors.
+
+Opening `http://127.0.0.1:8000/` itself shows a 404. That is expected: this is an API with no home page.
